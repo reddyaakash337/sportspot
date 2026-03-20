@@ -1,0 +1,30 @@
+---
+description: SportSpot screen implementation standards
+alwaysApply: true
+---
+
+# SportSpot Screen Standards
+
+Use these rules whenever implementing or updating screens.
+
+- Stack: Expo Router + React Native + TypeScript.
+- Styling: use NativeWind `className` utilities (avoid ad-hoc inline styles unless unavoidable).
+- Data client: always import Supabase from `lib/supabase.ts`.
+- UX states: every data-driven screen must include loading and error states.
+- Payment context: Razorpay is Indian market focused (UPI support expected).
+
+## Routing and Files
+
+- Follow Expo Router conventions for route files and nested groups.
+- Keep screen logic in route files under `app/`; share UI via `components/`.
+
+## Database Safety Rule (Critical)
+
+- Never update `filled_slots` directly from the client.
+- All slot booking must go through the `join_game()` Supabase RPC function.
+
+## Product Context
+
+- Core tables: `turfs`, `games`, `bookings`, `profiles`.
+- MVP screens include Browse games, Game detail + join, Create game, My games, Profile, and Auth (OTP phone login).
+- Visual direction: clean sporty UI, dark background `#0f0f0f`, green accent `#22c55e`, card-based layout.
